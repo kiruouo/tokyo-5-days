@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4EBDD">
+<title>東京五日遊｜旅行手帳</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper: '#F4EBDD',
+        cream: '#FBF7EF',
+        orange: '#D98250',
+        dark: '#49382D',
+        muted: '#917D6B',
+        line: '#E6D8C5',
+        green: '#77866A'
+      },
+      fontFamily: {
+        serif: ['Noto Serif TC', 'serif'],
+        sans: ['Noto Sans TC', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  background: #F4EBDD;
+  color: #49382D;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.paper-texture {
+  background-image: radial-gradient(#d8c9b6 0.5px, transparent 0.5px);
+  background-size: 8px 8px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.tab {
+  white-space: nowrap;
+  min-width: 65px;
+}
+
+.tab.active {
+  color: #D98250;
+  border-bottom: 3px solid #D98250;
+  font-weight: 700;
+}
+
+.timeline {
+  border-left: 2px solid #E6D8C5;
+  margin-left: 9px;
+  padding-left: 18px;
+}
+
+.timeline-item { position: relative; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D98250;
+  border: 2px solid #FBF7EF;
+}
+
+.important::before { background: #B94C32; }
+
+input[type="checkbox"] { accent-color: #D98250; }
+
+button { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+a { overflow-wrap: anywhere; }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<div class="max-w-xl mx-auto min-h-screen bg-cream shadow-xl">
+
+<!-- 頂部標題 -->
+<header class="px-5 pt-7 pb-5 paper-texture">
+  <div class="flex justify-between items-center">
+    <span class="text-xs tracking-[0.25em] text-muted">TRAVEL JOURNAL · JAPAN</span>
+    <span class="text-xs text-orange">VOL. 2027.01</span>
+  </div>
+
+  <h1 class="font-serif text-3xl font-bold mt-4 tracking-wider">
+    東京慢旅行
+  </h1>
+
+  <p class="text-sm text-muted mt-2">
+    五日四夜・淺草作為旅行的起點
+  </p>
+
+  <div class="flex gap-2 mt-4 text-xs">
+    <span class="bg-orange text-white px-3 py-1 rounded-full">
+      2027.01.22 — 01.26
+    </span>
+    <span class="border border-line px-3 py-1 rounded-full">
+      輪椅友善規劃
+    </span>
+  </div>
+</header>
+
+<!-- 六個分頁導覽列 -->
+<nav class="sticky top-0 z-50 bg-cream border-b border-line
+  flex overflow-x-auto text-center">
+
+  <button class="tab active flex-1 py-4 px-2 text-xs"
+    onclick="showPage('home',this)">封面</button>
+
+  <button class="tab flex-1 py-4 px-2 text-xs"
+    onclick="showPage('schedule',this)">每日行程</button>
+
+  <button class="tab flex-1 py-4 px-2 text-xs"
+    onclick="showPage('checklist',this)">行前清單</button>
+
+  <button class="tab flex-1 py-4 px-2 text-xs"
+    onclick="showPage('tools',this)">實用工具</button>
+
+  <button class="tab flex-1 py-4 px-2 text-xs"
+    onclick="showPage('accessibility',this)">♿ 無障礙</button>
+
+  <button class="tab flex-1 py-4 px-2 text-xs"
+    onclick="showPage('food',this)">🍜 美食</button>
+</nav>
+
+<main class="px-5 py-6">
+
+<!-- ================================= -->
+<!-- PAGE 1：總覽封面 -->
+<!-- ================================= -->
+
+<section id="home" class="page active">
+
+  <div class="rounded-2xl overflow-hidden bg-[#EBDCC8] relative">
+    <div class="p-6">
+      <p class="text-xs tracking-widest text-muted">MY JAPAN JOURNEY</p>
+
+      <h2 class="font-serif text-3xl leading-relaxed mt-3">
+        東京，<br>一段慢慢走的旅程。
+      </h2>
+
+      <p class="text-sm text-muted mt-4">
+        2027 年 1 月 22 日－1 月 26 日
+      </p>
+
+      <div class="mt-5 flex justify-between items-end">
+        <span class="text-xs text-muted">TOKYO · ASAKUSA</span>
+        <span class="text-4xl">⛩️</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-4">✈ 航班資訊</h3>
+
+  <div class="bg-white rounded-xl p-4 border border-line mb-3">
+    <div class="flex justify-between items-center">
+      <span class="text-xs text-muted">去程｜1 月 22 日</span>
+      <span class="text-xs bg-green/10 text-green px-2 py-1 rounded">
+        JL96
+      </span>
+    </div>
+
+    <div class="flex justify-between items-center mt-4">
+      <div>
+        <p class="text-2xl font-bold">09:10</p>
+        <p class="text-xs text-muted">台北松山 TSA T1</p>
+      </div>
+
+      <div class="text-orange text-xl">✈ ───→</div>
+
+      <div class="text-right">
+        <p class="text-2xl font-bold">13:00</p>
+        <p class="text-xs text-muted">東京羽田 HND T3</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-4 border border-line mb-3">
+    <div class="flex justify-between items-center">
+      <span class="text-xs text-muted">回程｜1 月 26 日</span>
+      <span class="text-xs bg-orange/10 text-orange px-2 py-1 rounded">
+        JL99
+      </span>
+    </div>
+
+    <div class="flex justify-between items-center mt-4">
+      <div>
+        <p class="text-2xl font-bold">18:05</p>
+        <p class="text-xs text-muted">東京羽田 HND T3</p>
+      </div>
+
+      <div class="text-orange text-xl">✈ ───→</div>
+
+      <div class="text-right">
+        <p class="text-2xl font-bold">21:00</p>
+        <p class="text-xs text-muted">台北松山 TSA T1</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-4">🏨 住宿資訊</h3>
+
+  <div class="bg-white rounded-xl p-4 border border-line">
+    <p class="font-bold">Premium MONday Asakusa I</p>
+
+    <p class="text-xs text-muted mt-2 leading-relaxed">
+      2 Chome-26-4 Nishiasakusa,<br>
+      Taito City, Tokyo 111-0035, Japan
+    </p>
+
+    <button onclick="copyText('2 Chome-26-4 Nishiasakusa, Taito City, Tokyo 111-0035, Japan')"
+      class="mt-4 w-full bg-orange text-white py-3 rounded-lg text-sm">
+      ⧉ 複製飯店地址
+    </button>
+
+    <p class="text-xs text-muted mt-3">
+      附近車站：筑波快線淺草站、田原町站。
+    </p>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-4">
+    旅行的五個章節
+  </h3>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div class="bg-[#F4EBDD] rounded-xl p-4">
+      <p class="text-2xl">🏮</p>
+      <p class="font-bold mt-2">淺草</p>
+      <p class="text-xs text-muted">寺院與老街</p>
+    </div>
+
+    <div class="bg-[#F4EBDD] rounded-xl p-4">
+      <p class="text-2xl">🗼</p>
+      <p class="font-bold mt-2">晴空塔</p>
+      <p class="text-xs text-muted">水族館與購物</p>
+    </div>
+
+    <div class="bg-[#F4EBDD] rounded-xl p-4">
+      <p class="text-2xl">🦖</p>
+      <p class="font-bold mt-2">上野・銀座</p>
+      <p class="text-xs text-muted">博物館與百貨</p>
+    </div>
+
+    <div class="bg-[#F4EBDD] rounded-xl p-4">
+      <p class="text-2xl">🪄</p>
+      <p class="font-bold mt-2">哈利波特</p>
+      <p class="text-xs text-muted">影城與池袋</p>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-[#F4EBDD] rounded-xl p-4 text-sm leading-relaxed">
+    <p class="font-bold text-orange">旅行交通原則</p>
+    <p class="mt-2 text-muted">
+      ♿ 手動輪椅，由同行者協助推行。<br>
+      🚇 優先直達電車，盡量減少轉乘。<br>
+      🚶 單段步行約 20–30 分鐘可接受。<br>
+      🚕 不安排計程車。<br>
+      ☕ 保留休息與用餐時間。
+    </p>
+  </div>
+
+  <button onclick="showPage('accessibility',document.querySelectorAll('.tab')[4])"
+    class="mt-5 w-full bg-orange text-white rounded-xl py-3 text-sm">
+    ♿ 查看輪椅無障礙資訊
+  </button>
+
+  <button onclick="showPage('food',document.querySelectorAll('.tab')[5])"
+    class="mt-3 w-full border border-orange text-orange rounded-xl py-3 text-sm">
+    🍜 查看推薦美食
+  </button>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 2：每日行程 -->
+<!-- ================================= -->
+
+<section id="schedule" class="page">
+
+  <h2 class="font-serif text-2xl font-bold">每日行程</h2>
+  <p class="text-xs text-muted mt-2 mb-5">A JOURNEY THROUGH TOKYO</p>
+
+  <div class="flex gap-2 overflow-x-auto pb-3 mb-5">
+    <button class="daybtn bg-orange text-white rounded-full px-4 py-2 text-xs whitespace-nowrap"
+      onclick="showDay(1,this)">Day 1</button>
+
+    <button class="daybtn bg-paper rounded-full px-4 py-2 text-xs whitespace-nowrap"
+      onclick="showDay(2,this)">Day 2</button>
+
+    <button class="daybtn bg-paper rounded-full px-4 py-2 text-xs whitespace-nowrap"
+      onclick="showDay(3,this)">Day 3</button>
+
+    <button class="daybtn bg-paper rounded-full px-4 py-2 text-xs whitespace-nowrap"
+      onclick="showDay(4,this)">Day 4</button>
+
+    <button class="daybtn bg-paper rounded-full px-4 py-2 text-xs whitespace-nowrap"
+      onclick="showDay(5,this)">Day 5</button>
+  </div>
+
+  <div id="day-content"></div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 3：行前清單 -->
+<!-- ================================= -->
+
+<section id="checklist" class="page">
+
+  <h2 class="font-serif text-2xl font-bold">行前準備清單</h2>
+  <p class="text-xs text-muted mt-2">CHECK BEFORE DEPARTURE</p>
+
+  <div class="bg-white border border-line rounded-xl p-4 mt-5">
+    <div class="flex justify-between text-sm mb-2">
+      <span class="font-bold">準備進度</span>
+      <span id="progress">0%</span>
+    </div>
+
+    <div class="h-2 rounded-full bg-paper overflow-hidden">
+      <div id="progress-bar"
+        class="h-full bg-orange rounded-full"
+        style="width:0%">
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-2 mt-5">
+    <input id="new-task" type="text"
+      placeholder="新增一項準備事項..."
+      class="min-w-0 flex-1 bg-white border border-line rounded-lg px-3 py-3 text-sm outline-none">
+
+    <button onclick="addTask()"
+      class="bg-orange text-white rounded-lg px-4 text-sm">
+      新增
+    </button>
+  </div>
+
+  <div id="task-list" class="mt-5 space-y-3"></div>
+
+  <p class="text-xs text-muted mt-6">
+    清單會自動儲存在這台裝置的瀏覽器中。
+  </p>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 4：實用工具 -->
+<!-- ================================= -->
+
+<section id="tools" class="page">
+
+  <h2 class="font-serif text-2xl font-bold">旅行實用工具</h2>
+  <p class="text-xs text-muted mt-2">TRAVEL ESSENTIALS</p>
+
+  <div class="bg-white border border-line rounded-xl p-5 mt-5">
+    <h3 class="font-bold">💴 日圓 → 新台幣換算</h3>
+    <p class="text-xs text-muted mt-2">
+      請輸入日圓金額，匯率可自行調整。
+    </p>
+
+    <label class="block text-xs text-muted mt-5 mb-2">
+      日圓金額 JPY
+    </label>
+
+    <input id="jpy" type="number" value="1000"
+      oninput="convertCurrency()"
+      class="w-full border border-line rounded-lg p-3 text-lg outline-none">
+
+    <label class="block text-xs text-muted mt-4 mb-2">
+      1 日圓 = 新台幣
+    </label>
+
+    <input id="rate" type="number" value="0.22" step="0.001"
+      oninput="convertCurrency()"
+      class="w-full border border-line rounded-lg p-3 outline-none">
+
+    <div class="bg-paper rounded-xl p-4 mt-5">
+      <p class="text-xs text-muted">約等於新台幣</p>
+      <p id="twd" class="text-3xl font-bold text-orange mt-2">
+        NT$ 220
+      </p>
+    </div>
+
+    <p class="text-xs text-muted mt-3">
+      ※ 預設匯率僅供估算，非即時報價；
+      實際刷卡或換匯以銀行匯率及手續費為準。
+    </p>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-4">
+    🚨 日本緊急聯絡資訊
+  </h3>
+
+  <div class="space-y-3">
+
+    <a href="tel:110"
+      class="flex justify-between items-center bg-white border border-line rounded-xl p-4">
+      <div>
+        <p class="font-bold">警察局</p>
+        <p class="text-xs text-muted mt-1">
+          遇到犯罪、事故或需要警察協助
+        </p>
+      </div>
+      <span class="text-2xl font-bold text-orange">110</span>
+    </a>
+
+    <a href="tel:119"
+      class="flex justify-between items-center bg-white border border-line rounded-xl p-4">
+      <div>
+        <p class="font-bold">消防・救護車</p>
+        <p class="text-xs text-muted mt-1">
+          火災、急病、受傷、緊急醫療
+        </p>
+      </div>
+      <span class="text-2xl font-bold text-orange">119</span>
+    </a>
+
+    <a href="tel:118"
+      class="flex justify-between items-center bg-white border border-line rounded-xl p-4">
+      <div>
+        <p class="font-bold">海上事故・海上保安廳</p>
+        <p class="text-xs text-muted mt-1">海上緊急事故</p>
+      </div>
+      <span class="text-2xl font-bold text-orange">118</span>
+    </a>
+
+  </div>
+
+  <div class="bg-[#F4EBDD] rounded-xl p-4 mt-5">
+    <p class="font-bold text-sm">♿ 輪椅搭乘提醒</p>
+    <p class="text-xs text-muted mt-2 leading-relaxed">
+      進站後先找電梯及月台輪椅標示。
+      搭車前請站務員協助確認輪椅空間車廂及上下車斜坡板。
+      車廂號碼會因列車型式、編組而不同，
+      不能只依本行程預設號碼。
+    </p>
+
+    <button onclick="showPage('accessibility',document.querySelectorAll('.tab')[4])"
+      class="mt-3 text-sm text-orange font-bold">
+      查看完整無障礙資訊 →
+    </button>
+  </div>
+
+  <div class="bg-white border border-line rounded-xl p-4 mt-5">
+    <p class="font-bold">📍 飯店地址（日文／英文）</p>
+
+    <p class="text-xs text-muted mt-2 leading-relaxed">
+      Premium MONday Asakusa I<br>
+      2 Chome-26-4 Nishiasakusa, Taito City, Tokyo 111-0035
+    </p>
+
+    <button onclick="copyText('Premium MONday Asakusa I, 2 Chome-26-4 Nishiasakusa, Taito City, Tokyo 111-0035, Japan')"
+      class="mt-3 bg-orange text-white w-full rounded-lg py-3 text-sm">
+      複製飯店地址
+    </button>
+  </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 5：無障礙資訊 -->
+<!-- ================================= -->
+
+<section id="accessibility" class="page">
+
+  <h2 class="font-serif text-2xl font-bold">♿ 無障礙資訊</h2>
+  <p class="text-xs text-muted mt-2">WHEELCHAIR ACCESS GUIDE</p>
+
+  <div class="bg-[#F4EBDD] rounded-xl p-4 mt-5">
+    <p class="font-bold text-orange">本次旅行的輪椅交通原則</p>
+    <p class="text-xs text-muted leading-relaxed mt-2">
+      使用手動輪椅，由同行者協助推行。
+      優先選擇電梯路線及直達電車，盡量減少轉乘。
+      車站的電梯位置、出口及列車車型可能變動，
+      出發前請再次確認現場資訊。
+    </p>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-7 mb-3">
+    🚉 車站無障礙資訊
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">筑波快線淺草站</p>
+      <p class="text-xs text-muted mt-1">Day 1、Day 4</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・優先使用 A1 電梯出口。</p>
+        <p>・飯店距離車站約步行 2 分鐘。</p>
+        <p>・搭乘前確認月台與列車輪椅空間。</p>
+        <p>・不同列車車型的自由空間配置可能不同。</p>
+      </div>
+      <p class="text-xs text-orange mt-3">
+        提醒：車廂編號依列車型式而異，請現場確認。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://mir2.mir.co.jp/feature/points/ud.html"
+        target="_blank" rel="noopener">
+        筑波快線官方無障礙資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">田原町站｜東京 Metro 銀座線</p>
+      <p class="text-xs text-muted mt-1">Day 3、往返飯店</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・使用有電梯的出入口。</p>
+        <p>・上下月台請依現場無障礙標示選擇路線。</p>
+        <p>・搭車前可請站務員協助聯繫目的地車站。</p>
+      </div>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.tokyometro.jp/lang_en/station/tawaramachi/accessibility/index.html"
+        target="_blank" rel="noopener">
+        田原町站官方無障礙資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">淺草站｜都營淺草線</p>
+      <p class="text-xs text-muted mt-1">Day 1、Day 5</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・羽田機場往返飯店時使用。</p>
+        <p>・優先選擇京急線直通列車，減少轉乘。</p>
+        <p>・請站務員協助確認電梯出口與乘車月台。</p>
+        <p>・不同列車的輪椅空間位置可能不同。</p>
+      </div>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.kotsu.metro.tokyo.jp/initiatives/accessibility/barrierfree/subway/"
+        target="_blank" rel="noopener">
+        都營地下鐵官方無障礙資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">上野站｜東京 Metro 銀座線</p>
+      <p class="text-xs text-muted mt-1">Day 3</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・使用銀座線前往上野。</p>
+        <p>・前往上野公園時，留意地面電梯出口標示。</p>
+        <p>・JR 與 Metro 是不同系統，轉乘需預留站內移動時間。</p>
+      </div>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.tokyometro.jp/lang_en/station/ueno/accessibility/index.html"
+        target="_blank" rel="noopener">
+        上野站官方無障礙資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">上野廣小路站｜銀座線</p>
+      <p class="text-xs text-muted mt-1">Day 3</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・阿美橫町南側前往銀座線時使用。</p>
+        <p>・上野御徒町站是大江戶線站，不是銀座線站。</p>
+        <p>・建議從地面尋找電梯入口，不要依賴地下連通通道。</p>
+      </div>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">銀座站｜銀座線</p>
+      <p class="text-xs text-muted mt-1">Day 3</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・依銀座線月台及出口的無障礙標示移動。</p>
+        <p>・前往百貨公司可利用商場電梯。</p>
+        <p>・建議優先使用百貨公司的無障礙洗手間。</p>
+      </div>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.tokyometro.jp/lang_en/station/ginza/accessibility/index.html"
+        target="_blank" rel="noopener">
+        銀座站官方無障礙資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">新御徒町站｜都營大江戶線</p>
+      <p class="text-xs text-muted mt-1">Day 4</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・筑波快線轉乘大江戶線時使用。</p>
+        <p>・站內設有電梯及無障礙動線。</p>
+        <p>・轉乘時預留時間，並請站務員協助確認路線。</p>
+      </div>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">豐島園站｜都營大江戶線</p>
+      <p class="text-xs text-muted mt-1">Day 4</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・抵達後依電梯標示前往地面。</p>
+        <p>・前往哈利波特影城時，建議提早抵達。</p>
+        <p>・可請站務員協助使用乘車斜坡板。</p>
+      </div>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">池袋站</p>
+      <p class="text-xs text-muted mt-1">Day 4</p>
+      <div class="text-sm leading-relaxed mt-3">
+        <p>・JR、東京 Metro、西武線分屬不同系統。</p>
+        <p>・站內範圍大，請預留移動時間。</p>
+        <p>・前往百貨公司時，建議使用商場電梯動線。</p>
+      </div>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.tokyometro.jp/lang_en/station/ikebukuro/accessibility/index.html"
+        target="_blank" rel="noopener">
+        池袋站官方無障礙資訊 ↗
+      </a>
+    </div>
+
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    🏛️ 景點無障礙提醒
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">淺草寺、仲見世</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        仲見世主要街道可推行輪椅，但假日人潮密集。
+        淺草文化觀光中心可作為休息及詢問資訊的地點。
+        建議避開人潮尖峰。
+      </p>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">隅田公園、隅田川步道</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        以主要步道為優先，留意部分路段的坡度、
+        路面接縫及自行車通行。
+      </p>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">東京晴空塔、墨田水族館</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        商業設施有電梯及室內無障礙動線。
+        可利用商場無障礙洗手間。
+        水族館入口及設施細節建議依當日現場指示。
+      </p>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">國立科學博物館</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        館內有樓層移動需求，建議入館後先確認電梯位置、
+        無障礙廁所及當日開放展區。
+      </p>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <p class="font-bold">東京哈利波特影城</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        建議抵達後先向服務人員確認輪椅參觀動線、
+        電梯位置、無障礙廁所及展區限制。
+        10:00 入場，請預留足夠交通緩衝。
+      </p>
+    </div>
+
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    💬 日文求助句
+  </h3>
+
+  <div class="bg-white border border-line rounded-xl p-4 space-y-4">
+
+    <div>
+      <p class="text-xs text-muted">請問電梯在哪裡？</p>
+      <p class="font-bold mt-1">エレベーターはどこですか？</p>
+      <p class="text-xs text-muted">Erebētā wa doko desu ka?</p>
+      <button onclick="copyText('エレベーターはどこですか？')"
+        class="text-xs text-orange mt-2">複製日文</button>
+    </div>
+
+    <div class="border-t border-line pt-3">
+      <p class="text-xs text-muted">我們需要輪椅斜坡板。</p>
+      <p class="font-bold mt-1">車いす用のスロープをお願いします。</p>
+      <button onclick="copyText('車いす用のスロープをお願いします。')"
+        class="text-xs text-orange mt-2">複製日文</button>
+    </div>
+
+    <div class="border-t border-line pt-3">
+      <p class="text-xs text-muted">請問哪一節車廂方便輪椅上下車？</p>
+      <p class="font-bold mt-1">
+        車いすで乗り降りしやすい車両は何号車ですか？
+      </p>
+      <button onclick="copyText('車いすで乗り降りしやすい車両は何号車ですか？')"
+        class="text-xs text-orange mt-2">複製日文</button>
+    </div>
+
+    <div class="border-t border-line pt-3">
+      <p class="text-xs text-muted">請問有無障礙洗手間嗎？</p>
+      <p class="font-bold mt-1">多目的トイレはありますか？</p>
+      <button onclick="copyText('多目的トイレはありますか？')"
+        class="text-xs text-orange mt-2">複製日文</button>
+    </div>
+
+  </div>
+
+  <div class="bg-[#F4EBDD] rounded-xl p-4 mt-6">
+    <p class="font-bold text-orange">重要提醒</p>
+    <p class="text-xs text-muted leading-relaxed mt-2">
+      不同列車的輪椅空間車廂位置不固定。
+      不要只依照網路上的車廂編號搭乘，
+      請在月台向站務員確認並請其協助上下車。
+      電梯是否運作及無障礙路線是否開放，也請以現場資訊為準。
+    </p>
+  </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 6：推薦美食 -->
+<!-- ================================= -->
+
+<section id="food" class="page">
+
+  <h2 class="font-serif text-2xl font-bold">🍜 東京美食推薦</h2>
+  <p class="text-xs text-muted mt-2">TOKYO FOOD JOURNAL</p>
+
+  <div class="bg-[#F4EBDD] rounded-xl p-4 mt-5">
+    <p class="font-bold text-orange">挑選原則</p>
+    <p class="text-xs text-muted mt-2 leading-relaxed">
+      以行程附近、方便用餐及可事先確認輪椅動線的餐廳為主。
+      百貨公司及大型商場內的餐廳通常較容易利用電梯，
+      但仍需確認餐廳本身的座位空間與入口條件。
+    </p>
+  </div>
+
+  <h3 class="font-serif text-lg font-bold mt-7 mb-3">
+    🏮 淺草
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl overflow-hidden">
+      <div class="p-4">
+        <div class="flex justify-between items-start gap-2">
+          <h4 class="font-bold">くら寿司 淺草 ROX 店</h4>
+          <span class="text-xs bg-green/10 text-green px-2 py-1 rounded">
+            可優先查詢
+          </span>
+        </div>
+
+        <p class="text-xs text-muted mt-2">迴轉壽司・日本料理</p>
+        <p class="text-sm mt-3">推薦：握壽司、軍艦、茶碗蒸</p>
+
+        <p class="text-xs text-muted mt-2 leading-relaxed">
+          地址：東京都台東區淺草 1-25-15 ROX 4F。
+          位於商場樓層，可查詢商場電梯動線。
+          輪椅座位及通道寬度仍建議先向店家確認。
+        </p>
+
+        <a class="text-xs text-blue-700 underline mt-3 inline-block"
+          href="https://www.google.com/maps/search/?api=1&query=Kura+Sushi+Asakusa+ROX"
+          target="_blank" rel="noopener">
+          查看地圖與店家資訊 ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">淺草むぎとろ 本店</h4>
+      <p class="text-xs text-muted mt-2">山藥泥料理・日式套餐</p>
+      <p class="text-sm mt-3">推薦：山藥泥麥飯、季節套餐</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都台東區雷門 2-2-4。
+        適合安排較完整的日式用餐體驗。
+        訂位時建議確認輪椅座位、入口階差及動線。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Asakusa+Mugitoro"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">Tokyo Sushi Bowl</h4>
+      <p class="text-xs text-muted mt-2">海鮮丼・壽司</p>
+      <p class="text-sm mt-3">推薦：海鮮丼、握壽司</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都台東區雷門 2-18-16，
+        THE CITY 淺草雷門 5F。
+        位於大樓高樓層，前往前請先確認電梯、
+        店內輪椅通行及訂位條件。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Tokyo+Sushi+Bowl+Asakusa"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+  </div>
+
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    🦖 上野
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">上野精養軒</h4>
+      <p class="text-xs text-muted mt-2">日式洋食・西餐</p>
+      <p class="text-sm mt-3">推薦：蛋包飯、燴牛肉、經典洋食</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都台東區上野公園 4-58。
+        位於上野公園內，適合安排在科學博物館參觀後。
+        建議確認餐廳入口與輪椅座位。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Ueno+Seiyoken"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">梅の花 上野広小路店</h4>
+      <p class="text-xs text-muted mt-2">豆腐料理・湯葉料理</p>
+      <p class="text-sm mt-3">推薦：湯葉套餐、豆腐料理、日式套餐</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都台東區上野 1-20-11，
+        ヒューリック上野広小路ビル 5F。
+        建議事先確認電梯、輪椅座位及店內通道。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Ume+no+Hana+Ueno+Hirokoji"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+  </div>
+
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    🛍️ 銀座
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">銀座アスター 松屋銀座店</h4>
+      <p class="text-xs text-muted mt-2">中華料理</p>
+      <p class="text-sm mt-3">推薦：中華套餐、點心、麵飯料理</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都中央區銀座 3-6-1，
+        松屋銀座 8F。
+        位於百貨公司內，可查詢商場電梯動線。
+        建議確認餐廳座位與輪椅通行空間。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Ginza+Aster+Matsuya+Ginza"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">三笠会館 銀座三越店</h4>
+      <p class="text-xs text-muted mt-2">日式洋食・西餐</p>
+      <p class="text-sm mt-3">推薦：漢堡排、炸蝦、經典洋食</p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都中央區銀座 4-6-16，
+        銀座三越 11F。
+        可利用百貨電梯前往餐廳樓層。
+        建議確認餐廳座位及輪椅動線。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Mikasa+Kaikan+Ginza+Mitsukoshi"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+  </div>
+
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    🪄 池袋
+  </h3>
+
+  <div class="space-y-3">
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">
+        MO-MO-PARADISE 池袋サンシャイン60通り店
+      </h4>
+      <p class="text-xs text-muted mt-2">壽喜燒・涮涮鍋</p>
+      <p class="text-sm mt-3">
+        推薦：壽喜燒、涮涮鍋、蔬菜吃到飽
+      </p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都豐島區東池袋 1-22-10，
+        Humax Pavilion 5F。
+        位於商業大樓高樓層，建議先確認電梯、
+        入口及店內桌距。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Mo-Mo-Paradise+Ikebukuro+Sunshine+60"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-xl p-4">
+      <h4 class="font-bold">東武百貨池袋 SPICE 餐廳街</h4>
+      <p class="text-xs text-muted mt-2">多種料理選擇</p>
+      <p class="text-sm mt-3">
+        推薦：日式定食、咖哩、西餐、甜點
+      </p>
+      <p class="text-xs text-muted mt-2 leading-relaxed">
+        地址：東京都豐島區西池袋 1-1-25，
+        東武百貨池袋店 11F–15F。
+        餐廳選擇多，適合同行者口味不同時使用。
+        可利用百貨設施，但個別餐廳的輪椅座位及入口
+        仍須事先確認。
+      </p>
+      <a class="text-xs text-blue-700 underline mt-3 inline-block"
+        href="https://www.google.com/maps/search/?api=1&query=Tobu+Department+Store+Ikebukuro+SPICE"
+        target="_blank" rel="noopener">
+        查看地圖與店家資訊 ↗
+      </a>
+    </div>
+
+  </div>
+
+
+  <h3 class="font-serif text-lg font-bold mt-8 mb-3">
+    📌 用餐前確認清單
+  </h3>
+
+  <div class="bg-[#F4EBDD] rounded-xl p-4">
+    <p class="text-sm leading-relaxed">
+      □ 店家是否有無階差入口？<br>
+      □ 是否有電梯可以抵達餐廳樓層？<br>
+      □ 桌椅間距是否足夠輪椅通行？<br>
+      □ 是否能安排一般桌椅座位？<br>
+      □ 是否需要預約或排隊？<br>
+      □ 是否有無障礙洗手間？
+    </p>
+
+    <p class="text-xs text-muted mt-3 leading-relaxed">
+      ※ 餐廳的輪椅友善程度可能因店內配置及當日座位而異。
+      建議訂位時主動告知使用輪椅，並確認是否能安排合適座位。
+      餐廳營業時間、地址及菜單也請出發前再次確認。
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- 頁尾 -->
+<footer class="text-center py-8 border-t border-line">
+  <p class="font-serif text-sm">Have a lovely trip.</p>
+  <p class="text-xs text-muted mt-2">東京五日遊 · 2027</p>
+  <p class="text-[10px] text-muted mt-3">Made with care ♡</p>
+</footer>
+
+</div>
+
+
+<script>
+
+// =================================
+// 導覽分頁
+// =================================
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  const page = document.getElementById(id);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.remove('active');
+  });
+
+  if (btn) {
+    btn.classList.add('active');
+
+    // 讓目前選取的分頁自動移至可視範圍
+    btn.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center'
+    });
+  }
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+// =================================
+// 每日行程資料
+// =================================
+
+const days = {
+
+  1: {
+    date:'1 月 22 日（五）',
+    title:'抵達羽田・淺草',
+    intro:'抵達東京的第一天，以入住與休息為主。',
+    events:[
+      ['13:00','JL96 抵達羽田機場 T3','重要航班',
+        '預留約 60–90 分鐘入境、領取行李。'],
+
+      ['14:30–15:45','羽田 → 淺草','交通',
+        '搭京急線直通都營淺草線，優先選擇不需在泉岳寺換車的直達班次。'],
+
+      ['15:45–16:15','抵達飯店、辦理入住','休息',
+        '使用電梯出口，預留輪椅推行時間。'],
+
+      ['16:15–17:30','飯店休息','休息',
+        '補充水分，整理行李。'],
+
+      ['17:30–19:00','ワイン厨房 Daimasu','晚餐',
+        '飯店附近用餐，先確認入口階差。'],
+
+      ['19:00–20:00','唐吉訶德淺草店','購物',
+        '採買日用品及零食。'],
+
+      ['20:00','步行回飯店','返程',
+        '購物結束後直接回飯店休息。']
+    ]
+  },
+
+  2: {
+    date:'1 月 23 日（六）',
+    title:'淺草寺・晴空塔・水族館',
+    intro:'以步行串連淺草與晴空塔，減少搭車。',
+    events:[
+      ['08:30–09:30','早餐、飯店出發','一般',
+        '準備一天的行程。'],
+
+      ['09:30–11:30','雷門、淺草寺、仲見世','景點',
+        '假日人潮多，注意輪椅行進空間。'],
+
+      ['11:30–12:15','午餐、休息','用餐',
+        '在淺草周邊用餐。'],
+
+      ['12:15–13:00','隅田公園、隅田川步道','步行',
+        '沿河往晴空塔方向前進。'],
+
+      ['13:00–15:00','東京晴空塔、墨田水族館','景點',
+        '室內參觀，預留休息時間。'],
+
+      ['15:00–17:00','Solamachi 購物、下午茶','購物',
+        '商場內使用電梯。'],
+
+      ['17:00–18:30','晚餐','用餐',
+        '可在 Solamachi 用餐。'],
+
+      ['18:30–19:15','步行回飯店','返程',
+        '約 2.3–2.4 公里，輪椅推行抓 35–45 分鐘。']
+    ]
+  },
+
+  3: {
+    date:'1 月 24 日（日）',
+    title:'上野・阿美橫町・銀座',
+    intro:'上午文化參觀，下午至銀座購物。',
+    events:[
+      ['08:30–09:00','早餐、步行至田原町站','一般',
+        '使用有電梯的車站出口。'],
+
+      ['09:00–09:15','田原町 → 上野','交通',
+        '銀座線往澀谷方向，不轉乘。'],
+
+      ['09:15–12:00','國立科學博物館','景點',
+        '參觀約 2–2.5 小時。'],
+
+      ['12:00–13:00','午餐','用餐',
+        '上野公園或車站附近。'],
+
+      ['13:00–14:30','阿美橫町','購物',
+        '留意假日人潮。'],
+
+      ['14:30–15:00','步行至上野廣小路站','步行',
+        '優先使用地面電梯入口。'],
+
+      ['15:00–15:20','上野廣小路 → 銀座','交通',
+        '銀座線直達，不轉乘。'],
+
+      ['15:20–18:30','銀座三越、伊東屋、松屋銀座','購物',
+        '百貨內可安排休息。'],
+
+      ['18:30–20:00','銀座晚餐','用餐',
+        '依體力選擇餐廳。'],
+
+      ['20:00–20:30','銀座 → 田原町 → 飯店','返程',
+        '銀座線直達田原町，再步行回飯店。']
+    ]
+  },
+
+  4: {
+    date:'1 月 25 日（一）',
+    title:'哈利波特影城・池袋',
+    intro:'今日最重要的是 10:00 影城入場，請預留交通緩衝。',
+    events:[
+      ['08:00–08:15','早餐、飯店出發','一般',
+        '準備前往影城。'],
+
+      ['08:15–09:10','飯店 → 東京哈利波特影城','交通',
+        '筑波快線淺草 → 新御徒町，轉大江戶線往光が丘方向至豐島園。'],
+
+      ['09:10–10:00','影城報到、入場準備','一般',
+        '提早抵達。'],
+
+      ['10:00','東京哈利波特影城入場','重要時間',
+        '固定入場時間，請勿遲到。'],
+
+      ['10:00–14:00','影城參觀','景點',
+        '建議中途休息。'],
+
+      ['14:00–15:00','午餐','用餐',
+        '可於影城內用餐。'],
+
+      ['15:00–15:45','影城商店','購物',
+        '購買紀念品。'],
+
+      ['15:45–16:30','豐島園 → 池袋','交通',
+        '大江戶線至練馬，轉西武池袋線至池袋。'],
+
+      ['16:30–18:00','池袋、Sunshine City','購物',
+        '購物及休息。'],
+
+      ['18:00–19:15','うなぎ吉川 池袋店','晚餐',
+        '出發前確認營業與輪椅進出。'],
+
+      ['19:15–19:40','池袋 → 上野','交通',
+        'JR 山手線直達上野。'],
+
+      ['19:40–20:15','上野步行回飯店','返程',
+        '約 1.8 公里，輪椅推行約 25–35 分鐘。疲累時可改搭銀座線至田原町。']
+    ]
+  },
+
+  5: {
+    date:'1 月 26 日（二）',
+    title:'淺草自由活動・返台',
+    intro:'返台日以輕鬆活動為主，預留機場報到時間。',
+    events:[
+      ['08:30–09:30','早餐、整理行李','一般',
+        '確認護照與行李。'],
+
+      ['09:30–11:30','淺草周邊自由活動','景點',
+        '可逛新仲見世、淺草寺周邊。'],
+
+      ['11:30–12:30','午餐','用餐',
+        '在飯店附近用餐。'],
+
+      ['12:30–13:00','回飯店取行李、退房','重要時間',
+        '確認所有隨身物品。'],
+
+      ['13:00–14:30','飯店 → 羽田 T3','交通',
+        '搭都營淺草線直通京急線，優先選直達班次。'],
+
+      ['14:30–15:00','抵達羽田機場','重要時間',
+        '建議預留約 3 小時辦理報到、託運及出境。'],
+
+      ['18:05','JL99 起飛','重要航班',
+        '羽田 T3 → 台北松山 T1。']
+    ]
+  }
+
+};
+
+
+// =================================
+// 顯示每日行程
+// =================================
+
+function showDay(n, btn) {
+
+  document.querySelectorAll('.daybtn').forEach(b => {
+    b.classList.remove('bg-orange','text-white');
+    b.classList.add('bg-paper');
+  });
+
+  btn.classList.add('bg-orange','text-white');
+  btn.classList.remove('bg-paper');
+
+  const d = days[n];
+
+  let html = `
+    <div class="bg-paper rounded-xl p-4 mb-5">
+      <p class="text-xs text-muted">${d.date}</p>
+      <h3 class="font-serif text-xl font-bold mt-2">${d.title}</h3>
+      <p class="text-xs text-muted mt-2">${d.intro}</p>
+    </div>
+    <div class="timeline space-y-5">`;
+
+  d.events.forEach(e => {
+
+    const important = e[2].includes('重要');
+
+    html += `
+      <div class="timeline-item ${important?'important':''}">
+        <p class="text-xs font-bold ${important?'text-red-700':'text-orange'}">
+          ${e[0]}
+        </p>
+
+        <div class="bg-white border ${important?'border-orange':'border-line'} rounded-xl p-4 mt-2">
+
+          <div class="flex justify-between gap-2 items-start">
+            <h4 class="font-bold text-sm">${e[1]}</h4>
+
+            <span class="text-[10px] shrink-0 px-2 py-1 rounded-full
+              ${important?'bg-orange text-white':'bg-paper text-muted'}">
+              ${e[2]}
+            </span>
+          </div>
+
+          <p class="text-xs text-muted leading-relaxed mt-2">
+            ${e[3]}
+          </p>
+
+        </div>
+      </div>`;
+  });
+
+  html += '</div>';
+
+  document.getElementById('day-content').innerHTML = html;
+}
+
+
+// =================================
+// 複製文字
+// =================================
+
+async function copyText(text) {
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('已複製！');
+
+  } catch (e) {
+
+    const input = document.createElement('textarea');
+
+    input.value = text;
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+
+    document.body.appendChild(input);
+
+    input.select();
+    document.execCommand('copy');
+
+    input.remove();
+
+    alert('已複製！');
+  }
+}
+
+
+// =================================
+// 行前清單
+// =================================
+
+const defaultTasks = [
+  {text:'護照及機票確認',done:false},
+  {text:'確認 JL96、JL99 航班資訊',done:false},
+  {text:'確認飯店訂房資料',done:false},
+  {text:'購買旅遊保險',done:false},
+  {text:'準備日圓現金及信用卡',done:false},
+  {text:'確認手機漫遊或 eSIM',done:false},
+  {text:'準備行動電源及充電器',done:false},
+  {text:'準備輪椅及相關用品',done:false},
+  {text:'確認影城 10:00 入場票券',done:false},
+  {text:'確認餐廳營業時間及訂位',done:false},
+  {text:'下載日本離線地圖',done:false},
+  {text:'確認機場輪椅協助需求',done:false}
+];
+
+let tasks;
+
+try {
+  const savedTasks = localStorage.getItem('tokyoTasks');
+  tasks = savedTasks ? JSON.parse(savedTasks) : defaultTasks;
+
+  if (!Array.isArray(tasks)) {
+    tasks = defaultTasks;
+  }
+
+} catch(e) {
+  tasks = defaultTasks;
+}
+
+
+function saveTasks() {
+
+  try {
+    localStorage.setItem('tokyoTasks',JSON.stringify(tasks));
+  } catch(e) {
+    alert('無法儲存清單，請確認瀏覽器儲存空間設定。');
+  }
+
+  renderTasks();
+}
+
+
+function renderTasks() {
+
+  const list = document.getElementById('task-list');
+
+  list.innerHTML = '';
+
+  tasks.forEach((task,i) => {
+
+    const row = document.createElement('div');
+
+    row.className =
+      'bg-white border border-line rounded-xl p-3 flex items-center gap-3';
+
+    const checkbox = document.createElement('input');
+
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.done;
+    checkbox.className = 'w-5 h-5 shrink-0';
+
+    checkbox.addEventListener('change', () => {
+      tasks[i].done = checkbox.checked;
+      saveTasks();
+    });
+
+    const text = document.createElement('span');
+
+    text.className =
+      'flex-1 text-sm ' +
+      (task.done ? 'line-through text-muted' : '');
+
+    text.textContent = task.text;
+
+    const del = document.createElement('button');
+
+    del.className = 'text-muted text-lg px-2';
+    del.textContent = '×';
+    del.setAttribute('aria-label','刪除項目');
+
+    del.addEventListener('click', () => {
+      tasks.splice(i,1);
+      saveTasks();
+    });
+
+    row.append(checkbox,text,del);
+
+    list.appendChild(row);
+  });
+
+  const done = tasks.filter(t => t.done).length;
+
+  const percent = tasks.length
+    ? Math.round(done/tasks.length*100)
+    : 0;
+
+  document.getElementById('progress').textContent = percent+'%';
+
+  document.getElementById('progress-bar').style.width =
+    percent+'%';
+}
+
+
+function addTask() {
+
+  const input = document.getElementById('new-task');
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  tasks.push({
+    text:text,
+    done:false
+  });
+
+  input.value = '';
+
+  saveTasks();
+}
+
+
+document.getElementById('new-task').addEventListener('keydown',e => {
+
+  if (e.key === 'Enter') {
+    addTask();
+  }
+
+});
+
+
+// =================================
+// 匯率計算
+// =================================
+
+function convertCurrency() {
+
+  const jpy =
+    Number(document.getElementById('jpy').value) || 0;
+
+  const rate =
+    Number(document.getElementById('rate').value) || 0;
+
+  const twd =
+    Math.round(jpy*rate*100)/100;
+
+  document.getElementById('twd').textContent =
+    'NT$ ' + twd.toLocaleString('zh-TW');
+}
+
+
+// =================================
+// 初始化
+// =================================
+
+showDay(1,document.querySelector('.daybtn'));
+
+renderTasks();
+
+convertCurrency();
+
+</script>
+
+</body>
+</html>
